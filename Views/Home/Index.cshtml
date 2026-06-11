@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="text-center">
+    <h1 class="display-4">System Rezerwacji Boisk Sportowych</h1>
+
+    <p class="lead">
+        Aplikacja umożliwia rezerwację boisk sportowych online.
+    </p>
+
+    <hr />
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h3>⚽ Rezerwacja boisk</h3>
+            <p>
+                Przeglądaj dostępne boiska i dokonuj rezerwacji online.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h3>📅 Zarządzanie terminami</h3>
+            <p>
+                Użytkownicy mogą dodawać, edytować i usuwać swoje rezerwacje.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h3>👨‍💼 Panel administratora</h3>
+            <p>
+                Administrator zarządza boiskami oraz zatwierdza rezerwacje.
+            </p>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a asp-controller="Boiska" asp-action="Index" class="btn btn-primary btn-lg">
+            Przeglądaj boiska
+        </a>
+
+        <a asp-controller="Rezerwacje" asp-action="Index" class="btn btn-success btn-lg">
+            Moje rezerwacje
+        </a>
+    </div>
+</div>

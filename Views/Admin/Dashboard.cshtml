@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Panel administratora";
+}
+
+<h1>Panel administratora</h1>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Liczba boisk</h5>
+                <h2>@ViewBag.LiczbaBoisk</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Wszystkie rezerwacje</h5>
+                <h2>@ViewBag.LiczbaRezerwacji</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Zatwierdzone</h5>
+                <h2>@ViewBag.LiczbaZatwierdzonych</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Oczekujące</h5>
+                <h2>@ViewBag.LiczbaOczekujacych</h2>
+            </div>
+        </div>
+    </div>
+
+</div>

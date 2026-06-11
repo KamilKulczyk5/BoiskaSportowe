@@ -1,0 +1,54 @@
+﻿@model BoiskaSportowe.Models.Boisko
+
+@{
+    ViewData["Title"] = "Szczegóły boiska";
+}
+
+<h1>Szczegóły boiska</h1>
+
+<div>
+    <h4>@Model.Nazwa</h4>
+    <hr />
+
+    @if (!string.IsNullOrEmpty(Model.ZdjecieUrl))
+    {
+        <div class="mb-4">
+            <img src="@Model.ZdjecieUrl"
+                 alt="@Model.Nazwa"
+                 class="img-fluid rounded shadow"
+                 style="max-width:700px; max-height:400px;" />
+        </div>
+    }
+
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Nazwa)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Nazwa)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Opis)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Opis)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CenaZaGodzine)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CenaZaGodzine)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edytuj</a>
+    }
+
+    <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
+</div>

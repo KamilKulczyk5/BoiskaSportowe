@@ -1,0 +1,65 @@
+﻿@model BoiskaSportowe.Models.Boisko
+
+@{
+    ViewData["Title"] = "Edycja boiska";
+}
+
+<h1>Edycja boiska</h1>
+
+<h4>Boisko</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Nazwa" class="control-label">Nazwa</label>
+                <input asp-for="Nazwa" class="form-control" />
+                <span asp-validation-for="Nazwa" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Opis" class="control-label">Opis</label>
+                <input asp-for="Opis" class="form-control" />
+                <span asp-validation-for="Opis" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CenaZaGodzine" class="control-label">Cena za godzinę</label>
+                <input asp-for="CenaZaGodzine" class="form-control" />
+                <span asp-validation-for="CenaZaGodzine" class="text-danger"></span>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ZdjecieUrl))
+            {
+                <div class="mb-3">
+                    <label>Aktualne zdjęcie</label><br />
+                    <img src="@Model.ZdjecieUrl"
+                         class="img-fluid rounded shadow"
+                         style="max-width:300px; max-height:200px;" />
+                </div>
+            }
+
+            <div class="form-group mb-3">
+                <label asp-for="ZdjecieUrl" class="control-label">Link do zdjęcia</label>
+                <input asp-for="ZdjecieUrl" class="form-control" />
+                <span asp-validation-for="ZdjecieUrl" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Zapisz" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Powrót</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

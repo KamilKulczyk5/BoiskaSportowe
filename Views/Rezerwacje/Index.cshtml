@@ -1,0 +1,60 @@
+﻿@model IEnumerable<BoiskaSportowe.Models.Rezerwacja>
+
+@{
+    ViewData["Title"] = "Rezerwacje";
+}
+
+<h1>Rezerwacje</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Dodaj rezerwację</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Boisko</th>
+            <th>Status</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Użytkownik</th>
+            }
+            <th>Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Data.ToString("dd.MM.yyyy") @item.Godzina</td>
+                <td>@item.Boisko?.Nazwa</td>
+                <td>@item.Status</td>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        @(string.IsNullOrEmpty(item.EmailUzytkownika) ? item.UserId : item.EmailUzytkownika)
+                    </td>
+                }
+
+                <td>
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.Id">Szczegóły</a>
+
+                    @if (item.Status != "Zatwierdzona" || User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edytuj</a>
+                    }
+
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+
+                    @if (User.IsInRole("Admin") && item.Status == "Oczekująca")
+                    {
+                        <a class="btn btn-sm btn-success" asp-action="Zatwierdz" asp-route-id="@item.Id">Zatwierdź</a>
+                        <a class="btn btn-sm btn-secondary" asp-action="Odrzuc" asp-route-id="@item.Id">Odrzuć</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

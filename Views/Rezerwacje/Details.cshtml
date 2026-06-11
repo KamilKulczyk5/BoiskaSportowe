@@ -1,0 +1,43 @@
+﻿@model BoiskaSportowe.Models.Rezerwacja
+
+@{
+    ViewData["Title"] = "Szczegóły rezerwacji";
+}
+
+<h1>Szczegóły rezerwacji</h1>
+
+<div>
+    <h4>Rezerwacja boiska</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Data</dt>
+        <dd class="col-sm-10">
+            @Model.Data.ToString("dd.MM.yyyy") @Model.Godzina
+        </dd>
+
+        <dt class="col-sm-2">Użytkownik</dt>
+        <dd class="col-sm-10">
+            @(string.IsNullOrEmpty(Model.EmailUzytkownika) ? Model.UserId : Model.EmailUzytkownika)
+        </dd>
+
+        <dt class="col-sm-2">Boisko</dt>
+        <dd class="col-sm-10">
+            @Model.Boisko?.Nazwa
+        </dd>
+
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            @Model.Status
+        </dd>
+    </dl>
+</div>
+
+<div>
+    @if (Model.Status != "Zatwierdzona" || User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edytuj</a>
+    }
+
+    <a asp-action="Index" class="btn btn-secondary">Powrót</a>
+</div>

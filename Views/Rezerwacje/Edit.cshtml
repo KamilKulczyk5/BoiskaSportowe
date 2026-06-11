@@ -1,0 +1,157 @@
+﻿@model BoiskaSportowe.Models.Rezerwacja
+
+@{
+    ViewData["Title"] = "Edycja rezerwacji";
+}
+
+<h1>Edycja rezerwacji</h1>
+
+<h4>Rezerwacja boiska</h4>
+<hr />
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="form-group mb-4">
+                <label asp-for="BoiskoId" class="control-label">Boisko</label>
+                <select asp-for="BoiskoId"
+                        id="boiskoSelect"
+                        class="form-control"
+                        asp-items="ViewBag.BoiskoId">
+                </select>
+                <span asp-validation-for="BoiskoId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Data" class="control-label">Data</label>
+                <input asp-for="Data"
+                       class="form-control"
+                       type="date"
+                       id="dataInput"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="Data" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Godzina" class="control-label">Godzina</label>
+                <select asp-for="Godzina" class="form-control" id="godzinaSelect">
+                    @foreach (var godzina in ViewBag.Godziny)
+                    {
+                        if (Model.Godzina == godzina)
+                        {
+                            <option value="@godzina" selected>@godzina</option>
+                        }
+                        else
+                        {
+                            <option value="@godzina">@godzina</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="Godzina" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Zapisz" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Powrót</a>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div id="podgladBoiska" style="display:none;">
+                <h5>Wybrane boisko</h5>
+
+                <img id="zdjecieBoiska"
+                     class="img-fluid rounded shadow"
+                     style="width:100%; max-height:420px; object-fit:cover;" />
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function pobierzWolneGodziny() {
+            const boiskoId = document.getElementById("boiskoSelect").value;
+            const data = document.getElementById("dataInput").value;
+            const godzinaSelect = document.getElementById("godzinaSelect");
+            const aktualnaGodzina = "@Model.Godzina";
+
+            if (!boiskoId || !data) {
+                godzinaSelect.innerHTML = '<option value="">Najpierw wybierz boisko i datę</option>';
+                return;
+            }
+
+            fetch(`/Rezerwacje/PobierzWolneGodziny?boiskoId=${boiskoId}&data=${data}`)
+                .then(response => response.json())
+                .then(godziny => {
+                    godzinaSelect.innerHTML = "";
+
+                    if (!godziny.includes(aktualnaGodzina)) {
+                        godziny.push(aktualnaGodzina);
+                    }
+
+                    godziny.sort();
+
+                    if (godziny.length === 0) {
+                        godzinaSelect.innerHTML = '<option value="">Brak wolnych godzin</option>';
+                        return;
+                    }
+
+                    godziny.forEach(godzina => {
+                        const option = document.createElement("option");
+                        option.value = godzina;
+                        option.textContent = godzina;
+
+                        if (godzina === aktualnaGodzina) {
+                            option.selected = true;
+                        }
+
+                        godzinaSelect.appendChild(option);
+                    });
+                });
+        }
+
+        function pobierzZdjecieBoiska() {
+            const boiskoId = document.getElementById("boiskoSelect").value;
+            const podglad = document.getElementById("podgladBoiska");
+            const zdjecie = document.getElementById("zdjecieBoiska");
+
+            if (!boiskoId) {
+                podglad.style.display = "none";
+                return;
+            }
+
+            fetch(`/Rezerwacje/PobierzZdjecieBoiska?boiskoId=${boiskoId}`)
+                .then(response => response.json())
+                .then(boisko => {
+                    if (boisko && boisko.zdjecieUrl) {
+                        zdjecie.src = boisko.zdjecieUrl;
+                        zdjecie.alt = boisko.nazwa;
+                        podglad.style.display = "block";
+                    } else {
+                        podglad.style.display = "none";
+                    }
+                });
+        }
+
+        document.getElementById("boiskoSelect").addEventListener("change", function () {
+            pobierzWolneGodziny();
+            pobierzZdjecieBoiska();
+        });
+
+        document.getElementById("dataInput").addEventListener("change", pobierzWolneGodziny);
+
+        window.addEventListener("load", function () {
+            pobierzZdjecieBoiska();
+            pobierzWolneGodziny();
+        });
+    </script>
+}
